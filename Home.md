@@ -3,13 +3,14 @@ Welcome to the meshname wiki!
 ## Bind configuration
 
 ```
-zone "ygg" {
+zone "ygg" in {
 	type forward;
-	forwarders { ::1#53535; };
+	forward only;
+	forwarders { ::1 port 53535; };
 };
-
-zone "meshname" {
+zone "meshname" in {
 	type forward;
-	forwarders { ::1#53535; };
+	forward only;
+	forwarders { ::1 port 53535; };
 };
 ```
