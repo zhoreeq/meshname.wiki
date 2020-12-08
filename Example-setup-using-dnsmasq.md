@@ -1,6 +1,6 @@
 
 ```
-cat <<EOF > /etc/dnsmasq.conf
+cat <<EOF | sudo tee /etc/dnsmasq.conf
 port=53
 domain-needed
 bogus-priv
