@@ -4,9 +4,10 @@ Create a file `/etc/unbound/unbound.conf.d/meshname.conf` with this content
 
 ```
 server:
+        interface: 0.0.0.0
         interface: ::0
-        access-control: 0.0.0.0/0 allow
-        access-control: ::0/0 allow_setrd
+        access-control: 127.0.0.0/8 allow
+        access-control: 200::/7 allow_setrd
         hide-identity: yes
         hide-version: yes
         hide-trustanchor: yes
@@ -17,7 +18,7 @@ domain-insecure: "ygg."
 
 forward-zone:
         name: "."
-        forward-addr: 1.1.1.1 # Change this to your upstream DNS server
+        forward-addr: 1.1.1.1 
 
 forward-zone:
         name: "ygg."
@@ -26,6 +27,5 @@ forward-zone:
 forward-zone:
         name: "meshname."
         forward-addr: ::1@53535 
-
 
 ```
