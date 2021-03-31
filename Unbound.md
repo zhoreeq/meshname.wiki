@@ -1,4 +1,4 @@
-Unbound DNS server configuration for meshname domains.
+Example Unbound DNS server configuration for meshname domains.
 
 Create a file `/etc/unbound/unbound.conf.d/meshname.conf` with this content
 
